@@ -20,7 +20,7 @@ To use `libAsyncHttp` in your PocketMine-MP plugin, you must integrate it using 
 
 1. **Use a Virion Injector/Builder (Recommended)**:
    PocketMine-MP plugins rely on specialized build tools (like **DevTools** or a custom **Phar builder**) to handle virion injection.
-   - Ensure your build script is configured to recognize and inject `libAsyncHttp`. The virion's classes will then be correctly namespaced under its **antigen** (`ChernegaSergiy\AsyncHttp`) within your plugin's final PHAR file.
+   - Ensure your build script is configured to recognize and inject `libAsyncHttp`. The virion's classes will then be correctly namespaced under its **antigen** (`Newlandpe\AsyncHttp`) within your plugin's final PHAR file.
    - **This is the standard and recommended way** to manage Virion dependencies to prevent conflicts.
 
 2. **Local Development Setup (Optional)**:
@@ -33,7 +33,7 @@ To use `libAsyncHttp` in your PocketMine-MP plugin, you must integrate it using 
            "psr-4": {
                "YourPluginNamespace\\": "src/",
                // Add this line for local testing:
-               "ChernegaSergiy\\AsyncHttp\\": "virions/libAsyncHttp/src/ChernegaSergiy/AsyncHttp/"
+               "Newlandpe\\AsyncHttp\\": "virions/libAsyncHttp/src/Newlandpe/AsyncHttp/"
            }
        }
    }
@@ -52,8 +52,8 @@ In your main plugin class (`onEnable` method):
 namespace YourPlugin;
 
 use pocketmine\plugin\PluginBase;
-use ChernegaSergiy\AsyncHttp\libAsyncHttp;
-use ChernegaSergiy\AsyncHttp\Server\Middleware\AuthMiddleware;
+use Newlandpe\AsyncHttp\libAsyncHttp;
+use Newlandpe\AsyncHttp\Server\Middleware\AuthMiddleware;
 use SOFe\AwaitGenerator\Await;
 
 class Main extends PluginBase
@@ -85,7 +85,7 @@ Make asynchronous HTTP requests to external services:
 <?php
 // ... inside your plugin class or a method that supports AwaitGenerator
 
-use ChernegaSergiy\AsyncHttp\Client\HttpClient; // Corrected namespace
+use Newlandpe\AsyncHttp\Client\HttpClient; // Corrected namespace
 use SOFe\AwaitGenerator\Await;
 
 // Example: Fetching user data from an external API
@@ -141,10 +141,10 @@ Expose an HTTP endpoint from your plugin:
 <?php
 // ... inside your plugin class or a method that supports AwaitGenerator
 
-use ChernegaSergiy\AsyncHttp\Server\HttpServer;
-use ChernegaSergiy\AsyncHttp\Server\Request;
-use ChernegaSergiy\AsyncHttp\Server\Response;
-use ChernegaSergiy\AsyncHttp\Server\Middleware\AuthMiddleware;
+use Newlandpe\AsyncHttp\Server\HttpServer;
+use Newlandpe\AsyncHttp\Server\Request;
+use Newlandpe\AsyncHttp\Server\Response;
+use Newlandpe\AsyncHttp\Server\Middleware\AuthMiddleware;
 
 // Example: Starting a simple server with a route and middleware
 public function startWebServer(): void
@@ -180,28 +180,28 @@ public function startWebServer(): void
 
 ## API Reference (Key Classes)
 
-- **`ChernegaSergiy\AsyncHttp\libAsyncHttp`**: The main entry point for the library. Provides access to the HTTP client and allows creating HTTP server instances.
+- **`Newlandpe\AsyncHttp\libAsyncHttp`**: The main entry point for the library. Provides access to the HTTP client and allows creating HTTP server instances.
   - `static create(PluginBase $plugin)`: Initializes the library.
   - `getClient()`: Returns an `HttpClient` instance.
   - `createServer(string $host, int $port)`: Creates and returns an `HttpServer` instance.
-- **`ChernegaSergiy\AsyncHttp\Client\HttpClient`**: For making outgoing HTTP requests.
+- **`Newlandpe\AsyncHttp\Client\HttpClient`**: For making outgoing HTTP requests.
   - `setBaseUrl(string $url)`: Sets a base URL for requests.
   - `setDefaultHeaders(array $headers)`: Sets headers to be sent with all requests.
   - `get(string $endpoint, array $headers)`: Sends a GET request.
   - `post(string $endpoint, $data, array $headers)`: Sends a POST request.
   - `put(string $endpoint, $data, array $headers)`: Sends a PUT request.
   - `delete(string $endpoint, array $headers)`: Sends a DELETE request.
-- **`ChernegaSergiy\AsyncHttp\Client\Response`**: Represents a response from an HTTP client request.
+- **`Newlandpe\AsyncHttp\Client\Response`**: Represents a response from an HTTP client request.
   - `getStatusCode()`: Gets the HTTP status code.
   - `getBody()`: Gets the raw response body.
   - `json()`: Decodes the JSON response body into an array.
   - `isSuccess()`: Checks if the response status code indicates success (2xx).
-- **`ChernegaSergiy\AsyncHttp\Server\HttpServer`**: For creating an internal HTTP server. Runs entirely on the main thread via a repeating scheduler `Task` (see "Architecture" below) — it never uses `AsyncTask`.
+- **`Newlandpe\AsyncHttp\Server\HttpServer`**: For creating an internal HTTP server. Runs entirely on the main thread via a repeating scheduler `Task` (see "Architecture" below) — it never uses `AsyncTask`.
   - `getRouter()`: Returns the `Router` instance for defining routes.
   - `addMiddleware(MiddlewareInterface $middleware)`: Adds a middleware to the pipeline, in call order.
   - `start()`: Starts the HTTP server.
   - `stop()`: Stops the HTTP server and closes all open connections.
-- **`ChernegaSergiy\AsyncHttp\Server\Router`**: Manages HTTP routes for the server. Supports `{param}` path segments.
+- **`Newlandpe\AsyncHttp\Server\Router`**: Manages HTTP routes for the server. Supports `{param}` path segments.
   - `get(string $path, callable $handler)`: Defines a GET route.
   - `post(string $path, callable $handler)`: Defines a POST route.
   - `put(string $path, callable $handler)`: Defines a PUT route.
@@ -209,23 +209,23 @@ public function startWebServer(): void
   - `delete(string $path, callable $handler)`: Defines a DELETE route.
   - `any(string $path, callable $handler)`: Defines a route for all common HTTP methods.
   - Example: `$router->get('/users/{id}', fn(Request $r, Response $res) => $res->json(['id' => $r->getRouteParam('id')]));`
-- **`ChernegaSergiy\AsyncHttp\Server\Request`**: Represents an incoming HTTP request to the server.
+- **`Newlandpe\AsyncHttp\Server\Request`**: Represents an incoming HTTP request to the server.
   - `getMethod()`: Gets the HTTP method.
   - `getPath()`: Gets the request path.
   - `getHeaders()`: Gets all request headers.
   - `getBody()`: Gets the raw request body.
   - `json()`: Decodes the JSON request body.
   - `getQueryParam(string $key, $default)`: Gets a query parameter.
-- **`ChernegaSergiy\AsyncHttp\Server\Response`**: Represents an HTTP response from the server.
+- **`Newlandpe\AsyncHttp\Server\Response`**: Represents an HTTP response from the server.
   - `setStatus(int $code)`: Sets the HTTP status code.
   - `setHeader(string $name, string $value)`: Sets a response header.
   - `json(array $data)`: Sends a JSON response.
   - `text(string $text)`: Sends a plain text response.
   - `html(string $html)`: Sends an HTML response.
   - `send(string $body, string $contentType)`: Sends a custom response.
-- **`ChernegaSergiy\AsyncHttp\Server\Middleware\MiddlewareInterface`**: Interface for creating custom middleware.
-- **`ChernegaSergiy\AsyncHttp\Server\Middleware\AuthMiddleware`**: Example middleware for API key authentication.
-- **`ChernegaSergiy\AsyncHttp\Server\Middleware\CorsMiddleware`**: Example middleware for handling Cross-Origin Resource Sharing.
+- **`Newlandpe\AsyncHttp\Server\Middleware\MiddlewareInterface`**: Interface for creating custom middleware.
+- **`Newlandpe\AsyncHttp\Server\Middleware\AuthMiddleware`**: Example middleware for API key authentication.
+- **`Newlandpe\AsyncHttp\Server\Middleware\CorsMiddleware`**: Example middleware for handling Cross-Origin Resource Sharing.
 
 ## Architecture
 
