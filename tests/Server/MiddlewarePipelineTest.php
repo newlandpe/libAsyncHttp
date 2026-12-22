@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AsyncHttp\Tests\Server;
+namespace Newlandpe\AsyncHttp\Tests\Server;
 
-use ChernegaSergiy\AsyncHttp\Server\MiddlewarePipeline;
-use ChernegaSergiy\AsyncHttp\Server\Middleware\MiddlewareInterface;
-use ChernegaSergiy\AsyncHttp\Server\Request;
-use ChernegaSergiy\AsyncHttp\Server\Response;
+use Newlandpe\AsyncHttp\Server\MiddlewarePipeline;
+use Newlandpe\AsyncHttp\Server\Middleware\MiddlewareInterface;
+use Newlandpe\AsyncHttp\Server\Request;
+use Newlandpe\AsyncHttp\Server\Response;
 use PHPUnit\Framework\TestCase;
 
 final class RecordingMiddleware implements MiddlewareInterface

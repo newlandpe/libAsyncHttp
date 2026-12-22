@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AsyncHttp\Tests\Server;
+namespace Newlandpe\AsyncHttp\Tests\Server;
 
-use ChernegaSergiy\AsyncHttp\Server\ClientConnection;
-use ChernegaSergiy\AsyncHttp\Server\Request;
+use Newlandpe\AsyncHttp\Server\ClientConnection;
+use Newlandpe\AsyncHttp\Server\Request;
 use PHPUnit\Framework\TestCase;
 
 final class ClientConnectionTest extends TestCase

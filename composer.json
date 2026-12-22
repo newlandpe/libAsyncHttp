@@ -1,5 +1,5 @@
 {
-    "name": "chernegasergiy/libasynchttp",
+    "name": "newlandpe/libasynchttp",
     "description": "Asynchronous HTTP client and lightweight server for PocketMine-MP plugins",
     "type": "library",
     "license": "LicenseRef-CSSM-Unlimited-2.0",
@@ -19,12 +19,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ChernegaSergiy\\AsyncHttp\\": "src/ChernegaSergiy/AsyncHttp/"
+            "Newlandpe\\AsyncHttp\\": "src/Newlandpe/AsyncHttp/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ChernegaSergiy\\AsyncHttp\\Tests\\": "tests/",
+            "Newlandpe\\AsyncHttp\\Tests\\": "tests/",
             "pocketmine\\": "tests/Stubs/pocketmine/",
             "SOFe\\AwaitGenerator\\": "tests/Stubs/SOFe/AwaitGenerator/"
         }

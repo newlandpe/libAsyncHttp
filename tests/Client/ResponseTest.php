@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AsyncHttp\Tests\Client;
+namespace Newlandpe\AsyncHttp\Tests\Client;
 
-use ChernegaSergiy\AsyncHttp\Client\Response;
-use ChernegaSergiy\AsyncHttp\Exceptions\InvalidResponseException;
+use Newlandpe\AsyncHttp\Client\Response;
+use Newlandpe\AsyncHttp\Exceptions\InvalidResponseException;
 use PHPUnit\Framework\TestCase;
 use pocketmine\utils\InternetRequestResult;
 

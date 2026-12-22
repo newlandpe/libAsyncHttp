@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AsyncHttp\Tests\Integration;
+namespace Newlandpe\AsyncHttp\Tests\Integration;
 
-use ChernegaSergiy\AsyncHttp\Server\HttpServer;
-use ChernegaSergiy\AsyncHttp\Server\Request;
-use ChernegaSergiy\AsyncHttp\Server\Response;
+use Newlandpe\AsyncHttp\Server\HttpServer;
+use Newlandpe\AsyncHttp\Server\Request;
+use Newlandpe\AsyncHttp\Server\Response;
 use PHPUnit\Framework\TestCase;
 use pocketmine\plugin\PluginBase;
 

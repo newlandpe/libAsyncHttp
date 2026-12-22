@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AsyncHttp\Tests\Server;
+namespace Newlandpe\AsyncHttp\Tests\Server;
 
-use ChernegaSergiy\AsyncHttp\Server\Request;
+use Newlandpe\AsyncHttp\Server\Request;
 use PHPUnit\Framework\TestCase;
 
 final class RequestTest extends TestCase

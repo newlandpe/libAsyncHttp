@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AsyncHttp\Tests\Client;
+namespace Newlandpe\AsyncHttp\Tests\Client;
 
-use ChernegaSergiy\AsyncHttp\Client\HttpClient;
-use ChernegaSergiy\AsyncHttp\Client\Response;
-use ChernegaSergiy\AsyncHttp\Exceptions\ConnectionException;
+use Newlandpe\AsyncHttp\Client\HttpClient;
+use Newlandpe\AsyncHttp\Client\Response;
+use Newlandpe\AsyncHttp\Exceptions\ConnectionException;
 use PHPUnit\Framework\TestCase;
 use pocketmine\plugin\PluginBase;
 use pocketmine\utils\Internet;

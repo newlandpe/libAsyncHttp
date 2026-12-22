@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\AsyncHttp\Tests\Server;
+namespace Newlandpe\AsyncHttp\Tests\Server;
 
-use ChernegaSergiy\AsyncHttp\Server\Request;
-use ChernegaSergiy\AsyncHttp\Server\Response;
-use ChernegaSergiy\AsyncHttp\Server\Router;
+use Newlandpe\AsyncHttp\Server\Request;
+use Newlandpe\AsyncHttp\Server\Response;
+use Newlandpe\AsyncHttp\Server\Router;
 use PHPUnit\Framework\TestCase;
 
 final class RouterTest extends TestCase
